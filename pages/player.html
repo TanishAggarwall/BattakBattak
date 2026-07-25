@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Watching Special Tribute</title>
+  <link rel="icon" type="image/x-icon" href="../assets/images/profile.jpeg">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      background-color: #0b0b0b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Video Page Header */
+    .player_header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      padding: 0 4%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+      z-index: 1000;
+      gap: 20px;
+    }
+
+    .player_back_btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .player_back_btn:hover {
+      transform: scale(1.1);
+    }
+
+    .player_back_btn img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .player_header_title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #e5e5e5;
+      font-family: 'Outfit', sans-serif;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    }
+
+    /* Player Area container */
+    .player_main_container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 90px auto 40px auto;
+      padding: 0 20px;
+      flex: 1 0 auto;
+    }
+
+    .video_wrapper {
+      position: relative;
+      width: 100%;
+      background-color: #000;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: var(--shadow-main);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video_element {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Custom Title/Desc Info below Player */
+    .player_info_section {
+      margin-top: 30px;
+      border-bottom: 1px solid #222;
+      padding-bottom: 30px;
+    }
+
+    .player_video_title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .player_video_meta {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .player_video_desc {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 800px;
+    }
+
+    /* Suggested Memories list */
+    .suggested_section {
+      margin-top: 40px;
+      padding-bottom: 60px;
+    }
+
+    .suggested_title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .suggested_grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .suggested_card {
+      background-color: var(--card-bg);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .suggested_card:hover {
+      transform: scale(1.03) translateY(-5px);
+      box-shadow: 0 10px 25px rgba(229, 9, 20, 0.2);
+    }
+
+    .suggested_card_img_wrapper {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .suggested_card_img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .suggested_card_body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .suggested_card_header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .suggested_card_title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .suggested_card_match {
+      color: #46d369;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .suggested_card_desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* --- ENDING OVERLAY SCREEN --- */
+    #ending-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000;
+      z-index: 1500;
+      display: none; /* Controlled by JS */
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .ending_canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .ending_content_wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 650px;
+      animation: messagePulse 8s infinite ease-in-out;
+    }
+
+    @keyframes messagePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .ending_emoji {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: emojiBounce 2s infinite alternate ease-in-out;
+      display: inline-block;
+    }
+
+    @keyframes emojiBounce {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-15px) scale(1.1); }
+    }
+
+    .ending_title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--primary-color);
+      margin-bottom: 2rem;
+      text-shadow: 0 0 20px rgba(229, 9, 20, 0.7);
+    }
+
+    .ending_letter {
+      font-size: 1.25rem;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      font-weight: 300;
+      margin-bottom: 3rem;
+      text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .ending_heart {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 2.5rem;
+      animation: heartbeat 1.2s infinite;
+      display: inline-block;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .ending_btn {
+      background-color: var(--text-color);
+      color: #000;
+      border: none;
+      padding: 0.8rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .ending_btn:hover {
+      background-color: var(--primary-color);
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(229, 9, 20, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .player_video_title {
+        font-size: 1.8rem;
+      }
+      .player_video_desc {
+        font-size: 0.95rem;
+      }
+      .ending_title {
+        font-size: 2.3rem;
+      }
+      .ending_letter {
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Flash -->
+  <div id="screen-transition-flash"></div>
+
+  <!-- Header Nav -->
+  <header class="player_header">
+    <a href="../index.html" class="player_back_btn" id="player-back-trigger">
+      <img src="../assets/icons/back.svg" alt="Back to Home">
+    </a>
+    <span class="player_header_title">Watching Special Tribute</span>
+  </header>
+
+  <!-- Player Main Layout -->
+  <main class="player_main_container">
+    
+    <!-- Large Video Player -->
+    <div class="video_wrapper">
+      <video class="video_element" id="birthday-video" autoplay controls preload="auto">
+        <source src="../assets/videos/birthday.mp4" type="video/mp4">
+        Your browser does not support HTML5 video player.
+      </video>
+    </div>
+
+    <!-- Metadata Section -->
+    <section class="player_info_section">
+      <h1 class="player_video_title">Happy Birthday!</h1>
+      <div class="player_video_meta">
+        <span class="match_score" style="font-size: 1rem;">100% Special Match</span>
+        <span>2026</span>
+        <span class="age_rating">PG-Friendship</span>
+        <span>4-5 mins</span>
+      </div>
+      <p class="player_video_desc">
+        This little video is filled with memories, laughter, fun moments, and everything that makes our friendship special.
+      </p>
+    </section>
+
+    <!-- Suggested Memories Section -->
+    <section class="suggested_section">
+      <h2 class="suggested_title">Suggested Memories</h2>
+      <div class="suggested_grid">
+        
+        <!-- Suggested Card 1 -->
+        <div class="suggested_card" onclick="location.reload();">
+          <div class="suggested_card_img_wrapper">
+            <img src="../assets/images/profile.jpeg" alt="Solo Memory" class="suggested_card_img" style="filter: sepia(0.2) contrast(1.1) brightness(0.95);">
+          </div>
+          <div class="suggested_card_body">
+            <div class="suggested_card_header">
+              <span class="suggested_card_title">Tribute Special</span>
+              <span class="suggested_card_match">99% Match</span>
+            </div>
+            <p class="suggested_card_desc">A dedicated collection of pure smiles and fun times featuring the birthday star.</p>
+          </div>
+        </div>
+
+        <!-- Suggested Card 2 -->
+        <div class="suggested_card" onclick="location.reload();">
+          <div class="suggested_card_img_wrapper">
+            <img src="../assets/images/us1.jpeg" alt="Memory Two" class="suggested_card_img" style="filter: saturate(1.3) contrast(1.1);">
+          </div>
+          <div class="suggested_card_body">
+            <div class="suggested_card_header">
+              <span class="suggested_card_title">Dynamic Duo</span>
+              <span class="suggested_card_match">98% Match</span>
+            </div>
+            <p class="suggested_card_desc">Unfiltered memories of our joint escapades, long conversations, and laughs.</p>
+          </div>
+        </div>
+
+        <!-- Suggested Card 3 -->
+        <div class="suggested_card" onclick="location.reload();">
+          <div class="suggested_card_img_wrapper">
+            <img src="../assets/images/us1.jpeg" alt="Memory Three" class="suggested_card_img" style="filter: grayscale(0.15) sepia(0.2) contrast(1.1) brightness(0.95); object-position: right center;">
+          </div>
+          <div class="suggested_card_body">
+            <div class="suggested_card_header">
+              <span class="suggested_card_title">Endless Fun</span>
+              <span class="suggested_card_match">97% Match</span>
+            </div>
+            <p class="suggested_card_desc">Music blasting, laughter overflowing, and singing at the top of our lungs together.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen Post-Video Ending Screen -->
+  <div id="ending-screen">
+    <!-- Floating glowing canvas elements -->
+    <canvas class="ending_canvas" id="ending-particle-canvas"></canvas>
+
+    <div class="ending_content_wrapper">
+      <div class="ending_letter" style="font-size: 1.15rem; line-height: 1.8; max-width: 600px; margin: 0 auto 2.5rem auto; text-align: center;">
+        <p style="font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">The End...?</p>
+        
+        <p>Shayad is video ka...</p>
+        <p>Lekin hamari memories ka nahi.</p>
+        
+        <p style="margin-top: 15px;">Pata bhi nahi chala kab itni saari photos, itni saari hasi aur itne saare moments collect ho gaye.</p>
+        
+        <p style="margin-top: 15px;">Thank you har us din ke liye jo normal hoke bhi special ban gaya, sirf teri wajah se.</p>
+        <p>Tu meri life ka ek aisa part hai jiske bina bahut si memories shayad kabhi banti hi nahi.</p>
+        
+        <p style="margin-top: 15px; font-weight: 500; color: #fff;">Bas hamesha khush rehna, haste rehna aur apni ye smile kabhi mat khona.</p>
+        
+        <p style="font-size: 1.5rem; font-weight: 800; color: var(--primary-color); margin: 25px 0; font-family: 'Outfit', sans-serif; letter-spacing: 0.5px;">Happy Birthday battakkk 🎂</p>
+        
+        <p style="font-style: italic; color: #aaa;">Aur haan... ye to bas trailer tha...</p>
+        <p style="font-weight: 500; color: #fff;">Abhi aur bahut saari memories create karni baaki hain. ❤️</p>
+      </div>
+      <div>
+        <button class="ending_btn" id="ending-home-btn">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Player Logic -->
+  <script src="../js/player.js"></script>
+</body>
+</html>

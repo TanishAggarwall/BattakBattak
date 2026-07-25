@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Special Birthday Memories</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/profile.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Screen Transition Flash effect -->
+  <div id="screen-transition-flash"></div>
+
+  <!-- 1. Cinematic Loading Screen -->
+  <div id="loader-screen">
+    <div class="loader-logo">NETFLIX</div>
+  </div>
+
+  <!-- 2. Profile Selection Screen -->
+  <div id="profile-screen">
+    <a href="#" class="profile_screen_logo">NETFLIX</a>
+    <div class="profile-container">
+      <h1 class="profile-title">Who's watching?</h1>
+      <div class="profile-card" id="profile-select-btn">
+        <div class="profile-avatar-wrapper">
+          <img src="assets/images/profile.jpeg" alt="Battak Profile" class="profile-avatar-img">
+        </div>
+        <div class="profile-name">Battak ❤️</div>
+      </div>
+      <div>
+        <button class="manage-profiles-btn">Manage Profiles</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Main Netflix Site Content (Initially hidden) -->
+  <div id="main-site-content">
+    
+    <!-- Floating Background Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Translucent Navigation Bar -->
+    <nav class="nav" id="main-nav">
+      <div class="nav__left">
+        <a href="#" class="nav_logo" id="nav-logo-click">NETFLIX</a>
+        <ul class="nav_menu">
+          <li class="nav_menu_item active"><a href="#" id="menu-home">Home</a></li>
+          <li class="nav_menu_item"><a href="#headrow" id="menu-memories">Memories</a></li>
+          <li class="nav_menu_item"><a href="#gallery-section" id="menu-gallery">Photo Gallery</a></li>
+          <li class="nav_menu_item"><a href="#about-section" id="menu-about">About</a></li>
+        </ul>
+      </div>
+      <div class="nav__right">
+        <div class="nav_avatar_container" id="avatar-click">
+          <img src="assets/images/profile.jpeg" alt="Battak Avatar" class="nav_avatar">
+          <span class="nav_avatar_arrow"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Cinematic Hero Banner -->
+    <header id="banner" style="background-image: url('assets/images/banner.jpeg');">
+      <div id="banner_contents">
+        <div class="netflix-special-tag">
+          <span class="netflix-n-badge">N</span>
+          <span class="netflix-special-text">SPECIAL TRIBUTE</span>
+        </div>
+        <h1 id="banner_title">Happy Birthday!</h1>
+        <p id="banner_desc">
+          A little collection of memories, laughter, and unforgettable moments made just for you.
+        </p>
+        <div id="banner_buttons">
+          <a href="pages/player.html" class="banner_btn banner_btn_play" id="hero-play-btn">
+            <img src="assets/icons/play.svg" alt="Play Icon">
+            <span>Watch Birthday Special</span>
+          </a>
+          <button class="banner_btn banner_btn_info" id="hero-info-btn">
+            <img src="assets/icons/info.svg" alt="Info Icon">
+            <span>About This Special</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- High-Fidelity Floating Volume & Rating Badge -->
+      <div class="banner_controls_right">
+        <button class="banner_volume_btn" id="banner-mute-btn" aria-label="Toggle Sound">
+          <img src="assets/icons/volume.svg" id="banner-mute-icon" alt="Volume">
+        </button>
+        <div class="banner_rating_tag">PG-Friendship</div>
+      </div>
+
+      <div id="banner_fadeBottom"></div>
+    </header>
+
+    <!-- Dynamic Memory Rows -->
+    <main id="headrow">
+      <!-- JavaScript will programmatically inject Netflix-style horizontal rows and memory cards here -->
+    </main>
+
+    <!-- Photo Gallery Grid Section -->
+    <section id="gallery-section">
+      <h2 class="row_title" style="margin-bottom: 1.5rem; padding-left: 0;">Photo Gallery</h2>
+      <div class="gallery_grid" id="gallery-grid-container">
+        <!-- JavaScript will populate grid gallery cards using crops and zooms of the 3 photos -->
+      </div>
+    </section>
+
+    <!-- About This Special Info Section -->
+    <section id="about-section">
+      <div class="about_wrapper">
+        <div class="about_card">
+          <h2 class="about_title">About This Special</h2>
+          <div class="about_content" style="line-height: 1.8;">
+            <p style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 15px;">The End...?</p>
+            <p>Shayad is video ka...</p>
+            <p>Lekin hamari memories ka ni.</p>
+            <p style="margin-top: 12px;">humne sirf 2 acchi photos li h ajtk sath mei max 3 ek mereko mili nhi</p>
+            <p>Thank you for supporting me everytime throught my tough phase</p>
+            <p>Tu meri life ka ek aisa part hai jiske bina bahut si memories shayad kabhi banti hi nahi.</p>
+            <p style="margin-top: 12px; font-weight: 500; color: #fff;">Bas khush rh tu hmeshaa</p>
+            <p style="font-size: 1.4rem; font-weight: 700; color: var(--primary-color); margin: 15px 0;">Happy Birthday battakk 🎂</p>
+            <p style="font-style: italic; color: var(--text-muted); font-size: 0.95rem;">Aur haan... ye to bas trailer tha...</p>
+            <p style="font-weight: 500; color: #fff;">Abhi aur bahut saari memories create karni baaki h battakk. ❤️</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Netflix Details Modal (More Info Panel) -->
+    <div id="details-modal" class="modal_overlay">
+      <div class="modal_container">
+        <button class="modal_close_btn" id="modal-close-btn" aria-label="Close details">
+          <img src="assets/icons/close.svg" alt="Close">
+        </button>
+        <div class="modal_banner" style="background-image: url('assets/images/banner.jpeg');">
+          <div class="modal_banner_overlay"></div>
+          <div class="modal_banner_contents">
+            <div class="netflix-special-tag">
+              <span class="netflix-n-badge">N</span>
+              <span class="netflix-special-text">SPECIAL TRIBUTE</span>
+            </div>
+            <h2 class="modal_banner_title">Happy Birthday!</h2>
+            <div class="modal_banner_buttons">
+              <a href="pages/player.html" class="modal_btn modal_btn_play">
+                <img src="assets/icons/play.svg" alt="Play">
+                <span>Play</span>
+              </a>
+              <button class="modal_icon_btn modal_btn_add" id="modal-add-btn">
+                <img src="assets/icons/plus.svg" alt="Add">
+              </button>
+              <button class="modal_icon_btn modal_btn_like" id="modal-like-btn">
+                <img src="assets/icons/check.svg" alt="Like">
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal_body">
+          <div class="modal_body_left">
+            <div class="modal_metadata">
+              <span class="match_score">99% Match</span>
+              <span class="modal_year">2026</span>
+              <span class="maturity_rating">PG-Friendship</span>
+              <span class="video_quality">Ultra HD 4K</span>
+              <span class="audio_quality">5.1 Atmos</span>
+            </div>
+            <div class="modal_synopsis" style="line-height: 1.8;">
+              <p style="font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 12px;">The End...?</p>
+              <p>Shayad is video ka...</p>
+              <p>Lekin hamari memories ka ni.</p>
+              <p style="margin-top: 10px;">humne sirf 2 acchi photos li h ajtk sath mei max 3 ek mereko mili nhi</p>
+              <p>Thank you for supporting me everytime throught my tough phase</p>
+              <p>Tu meri life ka ek aisa part hai jiske bina bahut si memories shayad kabhi banti hi nahi.</p>
+              <p style="margin-top: 10px; font-weight: 500; color: #fff;">Bas khush rh tu hmeshaa</p>
+              <p style="font-size: 1.3rem; font-weight: 700; color: var(--primary-color); margin: 15px 0;">Happy Birthday battakk 🎂</p>
+              <p style="font-style: italic; color: var(--text-muted); font-size: 0.9rem;">Aur haan... ye to bas trailer tha...</p>
+              <p style="font-weight: 500; color: #fff;">Abhi aur bahut saari memories create karni baaki h battakk. ❤️</p>
+            </div>
+            <div class="modal_more_like_this">
+              <h3>More Like This</h3>
+              <div class="more_like_this_grid" id="more-like-this-grid">
+                <!-- Dynamically populated in script.js -->
+              </div>
+            </div>
+          </div>
+          <div class="modal_body_right">
+            <div class="modal_info_item">
+              <span class="info_label">Cast:</span>
+              <span class="info_value">Battak, Your Best Friend</span>
+            </div>
+            <div class="modal_info_item">
+              <span class="info_label">Genres:</span>
+              <span class="info_value">Wholesome, Memories, Friendship Tribute</span>
+            </div>
+            <div class="modal_info_item">
+              <span class="info_label">This Special is:</span>
+              <span class="info_value">Heartwarming, Emotional, Nostalgic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox Modal for Photo Gallery -->
+    <div id="lightbox">
+      <button class="lightbox_close" id="lightbox-close-btn" aria-label="Close lightbox">
+        <img src="assets/icons/close.svg" alt="Close">
+      </button>
+      
+      <button class="lightbox_nav lightbox_nav_left" id="lightbox-prev-btn" aria-label="Previous image">
+        <img src="assets/icons/previous.svg" alt="Previous">
+      </button>
+      
+      <div class="lightbox_content">
+        <img src="" alt="" class="lightbox_img" id="lightbox-main-img">
+        <div class="lightbox_caption">
+          <div class="lightbox_title" id="lightbox-title">Memory Title</div>
+          <div class="lightbox_desc" id="lightbox-desc">Memory Description</div>
+        </div>
+      </div>
+      
+      <button class="lightbox_nav lightbox_nav_right" id="lightbox-next-btn" aria-label="Next image">
+        <img src="assets/icons/next.svg" alt="Next">
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <ul class="footer_links">
+        <li><a href="#" class="footer-link-home">Home</a></li>
+        <li><a href="#headrow" class="footer-link-memories">Memories</a></li>
+        <li><a href="#gallery-section" class="footer-link-gallery">Gallery</a></li>
+        <li><a href="#about-section" class="footer-link-about">About</a></li>
+      </ul>
+      <div class="footer_copyright">
+        &copy; 2026 Netflix Birthday Tribute. Built offline with love.
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
